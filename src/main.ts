@@ -1,4 +1,5 @@
 import "./styles.css";
+import "./solvey.css";
 
 import { extractAudio } from "./tools/audio";
 import { compress } from "./tools/compress";
@@ -35,7 +36,13 @@ const show = () => {
     panel = h(
       "section",
       { class: "panel", "aria-labelledby": `${tool.id}-heading` },
-      h("h2", { id: `${tool.id}-heading` }, tool.heading),
+      h(
+        "h1",
+        { id: `${tool.id}-heading` },
+        h("span", {}, "Video tools."),
+        " ",
+        h("b", {}, `${tool.heading}.`),
+      ),
       h("p", { class: "panel__description" }, tool.description),
       body,
     );
